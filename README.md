@@ -15,9 +15,10 @@ The page shows the commit it was built from, and the test compares it with the h
 ## Set it up
 
 1. Import your repository in Vercel, so that Vercel builds every pull request.
-2. New Vercel projects put previews behind a login. In the project settings, open Deployment Protection and create a secret under Protection Bypass for Automation.
-3. In GitHub, save it as a repository secret named `VERCEL_AUTOMATION_BYPASS_SECRET`.
-4. Open a pull request.
+2. In the Vercel project settings, open Git and turn on `deployment_status` Events. New projects have this off, and then Vercel doesn't tell GitHub the preview URL.
+3. New projects also put previews behind a login. Under Deployment Protection, create a secret for Protection Bypass for Automation.
+4. In GitHub, save it as a repository secret named `VERCEL_AUTOMATION_BYPASS_SECRET`.
+5. Open a pull request.
 
 Playwright sends the secret as a header with every request the page makes, including requests to other domains. Vercel's docs cover [other ways to pass it](https://vercel.com/docs/deployment-protection/automated-agent-access).
 
