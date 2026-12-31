@@ -4,6 +4,7 @@ on: pull_request
 permissions:
   contents: read
   deployments: read
+  pull-requests: read
   statuses: read
 
 jobs:
@@ -21,7 +22,7 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
 
-      - uses: RoyBkker/github-action-vercel-preview-url-poller@v2
+      - uses: RoyBkker/github-action-vercel-preview-url-poller@6f16a8393bcba5a3286ef31f5439b64724241109
         id: vercel
 
       - run: npm test

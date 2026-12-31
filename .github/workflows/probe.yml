@@ -1,0 +1,72 @@
+name: Probe
+on:
+  pull_request:
+  push:
+    branches: [test/url-from-comment]
+
+jobs:
+  fix-with-permission:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+      pull-requests: read
+    steps:
+      - uses: RoyBkker/github-action-vercel-preview-url-poller@6f16a8393bcba5a3286ef31f5439b64724241109
+        id: vercel
+        with:
+          max_timeout: 300
+      - run: echo "url=$URL"
+        env:
+          URL: ${{ steps.vercel.outputs.url }}
+
+  fix-without-permission:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+    steps:
+      - uses: RoyBkker/github-action-vercel-preview-url-poller@6f16a8393bcba5a3286ef31f5439b64724241109
+        id: vercel
+        with:
+          max_timeout: 300
+      - run: echo "url=$URL"
+        env:
+          URL: ${{ steps.vercel.outputs.url }}
+
+  published-v2:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+      pull-requests: read
+    steps:
+      - uses: RoyBkker/github-action-vercel-preview-url-poller@v2
+        id: vercel
+        with:
+          max_timeout: 90
+      - run: echo "url=$URL"
+        env:
+          URL: ${{ steps.vercel.outputs.url }}
+
+  fix-on-push:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: read
+      statuses: read
+    steps:
+      - uses: RoyBkker/github-action-vercel-preview-url-poller@6f16a8393bcba5a3286ef31f5439b64724241109
+        id: vercel
+        with:
+          max_timeout: 300
+      - run: echo "url=$URL"
+        env:
+          URL: ${{ steps.vercel.outputs.url }}
